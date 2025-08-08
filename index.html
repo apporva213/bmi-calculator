@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Container Styles */
+        .container {
+            background: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            width: 400px;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Header Styles */
+        h1 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333333;
+        }
+
+        /* Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-size: 16px;
+            text-align: left;
+            color: #555555;
+        }
+
+        input {
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px;
+            font-size: 16px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        /* Result Styles */
+        .result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333333;
+        }
+
+        .result strong {
+            color: #4caf50;
+        }
+
+        /* Error Message Styles */
+        .error {
+            color: red;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://th.bing.com/th/id/OIP.3Ap5nYNnww_K4ebhlrepaQAAAA?rs=1&pid=ImgDetMain">
+        <h1>BMI Calculator</h1>
+        <form method="POST" action="/calculate">
+            <label for="weight">Weight (in kg):</label>
+            <input type="text" id="weight" name="weight" placeholder="Enter your weight" required>
+
+            <label for="height">Height (in centi meter):</label>
+            <input type="text" id="height" name="height" placeholder="Enter your height" required>
+
+            <button type="submit">Calculate BMI</button>
+        </form>
+
+        <!-- Display Results -->
+        {% if bmi %}
+            <div class="result">
+                <p>Your BMI is: <strong>{{ bmi }}</strong></p>
+                <p>Category: <strong>{{ category }}</strong></p>
+            </div>
+        {% elif error %}
+            <div class="error">
+                <p>{{ error }}</p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
